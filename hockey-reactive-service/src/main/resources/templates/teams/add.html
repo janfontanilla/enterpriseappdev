@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Team</title>
+    <style>
+        body { font-family: monospace; margin: 20px; }
+        form { max-width: 400px; }
+        label { display: block; margin-top: 10px; }
+        input { width: 100%; padding: 5px; margin-top: 5px; }
+        button { margin-top: 15px; padding: 8px 15px; }
+        .error { color: #000; }
+    </style>
+</head>
+<body>
+    <h1>Add Team</h1>
+    <p><a th:href="@{/teams}">Back to Teams</a></p>
+    <form th:action="@{/teams}" th:object="${team}" method="post">
+        <label>Team Name:</label>
+        <input type="text" th:field="*{teamName}" required/>
+        <span th:if="${#fields.hasErrors('teamName')}" th:errors="*{teamName}" class="error"></span>
+        
+        <label>City:</label>
+        <input type="text" th:field="*{city}"/>
+        
+        <label>Founded:</label>
+        <input type="number" th:field="*{founded}"/>
+        
+        <label>Coach Name:</label>
+        <input type="text" th:field="*{coachName}" required/>
+        <span th:if="${#fields.hasErrors('coachName')}" th:errors="*{coachName}" class="error"></span>
+        
+        <button type="submit">Add Team</button>
+    </form>
+</body>
+</html>
+

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Player</title>
+    <style>
+        body { font-family: monospace; margin: 20px; }
+        form { max-width: 400px; }
+        label { display: block; margin-top: 10px; }
+        input, select { width: 100%; padding: 5px; margin-top: 5px; }
+        button { margin-top: 15px; padding: 8px 15px; }
+        .error { color: #000; }
+    </style>
+</head>
+<body>
+    <h1>Edit Player</h1>
+    <p><a th:href="@{/players}">Back to Players</a></p>
+    <form th:action="@{/players/{id}(id=${player.playerId})}" th:object="${player}" method="post">
+        <input type="hidden" th:field="*{playerId}"/>
+        <input type="hidden" name="_method" value="PUT"/>
+        
+        <label>First Name:</label>
+        <input type="text" th:field="*{firstName}" required/>
+        <span th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}" class="error"></span>
+        
+        <label>Last Name:</label>
+        <input type="text" th:field="*{lastName}" required/>
+        <span th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}" class="error"></span>
+        
+        <label>Position:</label>
+        <input type="text" th:field="*{position}"/>
+        
+        <label>Jersey Number:</label>
+        <input type="number" th:field="*{jerseyNumber}" min="0" max="99"/>
+        <span th:if="${#fields.hasErrors('jerseyNumber')}" th:errors="*{jerseyNumber}" class="error"></span>
+        
+        <label>Age:</label>
+        <input type="number" th:field="*{age}" min="16"/>
+        <span th:if="${#fields.hasErrors('age')}" th:errors="*{age}" class="error"></span>
+        
+        <label>Team:</label>
+        <select th:field="*{teamId}" required>
+            <option value="">Select Team</option>
+            <option th:each="team : ${teams}" th:value="${team.teamId}" th:text="${team.teamName}"></option>
+        </select>
+        
+        <p th:if="${error}" th:text="${error}" class="error"></p>
+        
+        <button type="submit">Update Player</button>
+    </form>
+</body>
+</html>
+

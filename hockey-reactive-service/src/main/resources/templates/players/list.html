@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Players</title>
+    <style>
+        body { font-family: monospace; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+        th { background-color: #f0f0f0; }
+        a { color: #000; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>Players</h1>
+    <p><a th:href="@{/players/add}">Add Player</a> | <a th:href="@{/teams}">Teams</a></p>
+    <table>
+        <thead>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Position</th>
+                <th>Jersey</th>
+                <th>Age</th>
+                <th>Team</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="player : ${players}">
+                <td th:text="${player.firstName}"></td>
+                <td th:text="${player.lastName}"></td>
+                <td th:text="${player.position}"></td>
+                <td th:text="${player.jerseyNumber}"></td>
+                <td th:text="${player.age}"></td>
+                <td th:text="${#lists.isEmpty(teams) ? '' : #lists.stream(teams).filter(t -> t.teamId == player.teamId).findFirst().orElse(null)?.teamName}"></td>
+                <td>
+                    <a th:href="@{/players/{id}(id=${player.playerId})}">Edit</a> |
+                    <a th:href="@{/players/{id}(id=${player.playerId})}" th:onclick="'return confirm(\'Delete player?\') && (this.href = \'/players/\' + \'' + ${player.playerId} + '\' + \'?_method=DELETE\')'">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <p th:if="${error}" th:text="${error}" style="color: #000;"></p>
+</body>
+</html>
+
